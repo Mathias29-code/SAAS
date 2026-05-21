@@ -1,8 +1,12 @@
-import Anthropic from '@anthropic-ai/sdk'
+import { Mistral } from '@mistralai/mistralai'
 import { TemplateId } from '@/types'
 
 function getClient() {
-  return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY! })
+  const apiKey = process.env.MISTRAL_API_KEY
+  if (!apiKey) {
+    throw new Error('MISTRAL_API_KEY non configurée. Créez une clé gratuite sur console.mistral.ai')
+  }
+  return new Mistral({ apiKey })
 }
 
 interface GenerateParams {
@@ -148,24 +152,24 @@ Pense à la mémorabilité, la différenciation et le marché français.`,
 export async function generateContent(params: GenerateParams): Promise<{ output: string; tokensUsed: number }> {
   const prompt = buildPrompt(params.templateId, params.fields, params.tone)
 
-  const message = await getClient().messages.create({
-    model: 'claude-sonnet-4-6',
-    max_tokens: 2048,
+  const client = getClient()
+  const response = await client.chat.complete({
+    model: process.env.MISTRAL_MODEL || 'mistral-small-latest',
+    maxTokens: 2048,
     messages: [
-      {
-        role: 'user',
-        content: prompt,
-      },
+      { role: 'user', content: prompt },
     ],
   })
 
-  const output = message.content
-    .filter((block) => block.type === 'text')
-    .map((block) => (block as { type: 'text'; text: string }).text)
-    .join('\n')
+  const firstChoice = response.choices?.[0]
+  const content = firstChoice?.message?.content
+  const output = typeof content === 'string'
+    ? content
+    : Array.isArray(content)
+      ? content.map((c) => ('text' in c ? c.text : '')).join('\n')
+      : ''
 
-  return {
-    output,
-    tokensUsed: message.usage.input_tokens + message.usage.output_tokens,
-  }
+  const tokensUsed = (response.usage?.promptTokens || 0) + (response.usage?.completionTokens || 0)
+
+  return { output, tokensUsed }
 }

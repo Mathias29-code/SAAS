@@ -408,7 +408,7 @@ export default function LandingPage() {
           </div>
           <div className="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-sm">© 2025 Plume. Tous droits réservés. Fait avec ♥ en France.</p>
-            <p className="text-xs">Propulsé par Claude d&apos;Anthropic · Hébergé en Europe · Conforme RGPD</p>
+            <p className="text-xs">Propulsé par Mistral AI · Hébergé en Europe · Conforme RGPD</p>
           </div>
         </div>
       </footer>

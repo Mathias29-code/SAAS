@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { generateContent } from '@/lib/anthropic'
+import { generateContent } from '@/lib/llm'
 import { createClient } from '@/lib/supabase/server'
 import { TemplateId } from '@/types'
 
@@ -17,11 +17,11 @@ export async function POST(request: NextRequest) {
     }
 
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const anthropicKey = process.env.ANTHROPIC_API_KEY
+    const mistralKey = process.env.MISTRAL_API_KEY
 
-    if (!anthropicKey) {
+    if (!mistralKey) {
       return NextResponse.json(
-        { error: 'Clé API Anthropic non configurée. Ajoutez ANTHROPIC_API_KEY dans votre fichier .env.local' },
+        { error: 'Clé API Mistral non configurée. Créez une clé gratuite sur console.mistral.ai et ajoutez MISTRAL_API_KEY dans votre .env.local' },
         { status: 500 }
       )
     }
