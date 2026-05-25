@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comprendre le SaaS — Guide Visuel</title>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --secondary: #10b981;
+      --accent: #f59e0b;
+      --danger: #ef4444;
+      --dark: #0f172a;
+      --dark2: #1e293b;
+      --dark3: #334155;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --card: #1e293b;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 50%, #064e3b 100%);
+      padding: 60px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #818cf8, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section {
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title .icon {
+      font-size: 1.8rem;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 1rem;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 768px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    /* COMPARISON TABLE */
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2px;
+      background: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .comp-header {
+      background: var(--dark3);
+      padding: 16px 20px;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-cell {
+      background: var(--card);
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .comp-cell.good { color: #34d399; }
+    .comp-cell.bad { color: #f87171; }
+    .comp-cell.neutral { color: var(--text-muted); }
+
+    /* FLOW DIAGRAM */
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      padding: 20px 0;
+    }
+
+    .flow-step {
+      background: var(--dark3);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 16px 20px;
+      text-align: center;
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+
+    .flow-step .step-icon { font-size: 2rem; margin-bottom: 8px; }
+    .flow-step .step-title { font-size: 0.85rem; font-weight: 600; color: white; }
+    .flow-step .step-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+    .flow-arrow {
+      font-size: 1.5rem;
+      color: var(--primary);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    /* MONEY FLOW */
+    .money-flow {
+      background: var(--dark2);
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .money-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .money-row:last-child { border-bottom: none; }
+
+    .money-label { color: var(--text-muted); font-size: 0.9rem; }
+    .money-value { font-weight: 700; font-size: 1.1rem; }
+    .money-value.green { color: #34d399; }
+    .money-value.red { color: #f87171; }
+    .money-value.blue { color: #818cf8; }
+    .money-value.yellow { color: #fbbf24; }
+
+    /* METRIC CARDS */
+    .metric {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .metric .metric-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-light);
+      display: block;
+    }
+
+    .metric .metric-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    .metric .metric-desc {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-top: 8px;
+    }
+
+    /* ARCH DIAGRAM */
+    .arch {
+      background: var(--dark2);
+      border-radius: 16px;
+      padding: 32px;
+      border: 1px solid var(--border);
+    }
+
+    .arch-layer {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .arch-layer.layer-user { border-color: #818cf8; background: rgba(99,102,241,0.1); }
+    .arch-layer.layer-frontend { border-color: #34d399; background: rgba(16,185,129,0.1); }
+    .arch-layer.layer-api { border-color: #fbbf24; background: rgba(245,158,11,0.1); }
+    .arch-layer.layer-db { border-color: #f87171; background: rgba(239,68,68,0.1); }
+    .arch-layer.layer-ai { border-color: #a78bfa; background: rgba(139,92,246,0.1); }
+    .arch-layer.layer-payments { border-color: #38bdf8; background: rgba(14,165,233,0.1); }
+
+    .layer-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .layer-info h4 { font-weight: 600; font-size: 0.95rem; }
+    .layer-info p { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+    .layer-badge {
+      margin-left: auto;
+      background: var(--dark3);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* FUNNEL */
+    .funnel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .funnel-step {
+      border-radius: 8px;
+      padding: 14px 24px;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .funnel-step-text { flex: 1; }
+    .funnel-step-title { font-weight: 600; font-size: 0.9rem; }
+    .funnel-step-num { font-size: 1.2rem; font-weight: 800; }
+    .funnel-step-pct { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* PRICING TABLE */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 768px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .pricing-card {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--primary);
+      background: rgba(99,102,241,0.08);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pricing-plan { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .pricing-price { font-size: 2.5rem; font-weight: 800; color: white; margin: 8px 0; }
+    .pricing-price span { font-size: 1rem; color: var(--text-muted); }
+    .pricing-feature { font-size: 0.85rem; color: var(--text-muted); margin: 6px 0; }
+    .pricing-feature.yes { color: var(--text); }
+    .pricing-feature.yes::before { content: '✓ '; color: #34d399; }
+
+    /* GROWTH CHART */
+    .growth-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 180px;
+      padding: 0 16px;
+      border-bottom: 2px solid var(--border);
+      border-left: 2px solid var(--border);
+    }
+
+    .bar-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+    .bar { width: 100%; border-radius: 6px 6px 0 0; transition: all 0.3s; background: linear-gradient(180deg, var(--primary-light), var(--primary)); }
+    .bar-label { font-size: 0.7rem; color: var(--text-muted); }
+    .bar-val { font-size: 0.75rem; font-weight: 600; color: var(--primary-light); }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--primary), var(--secondary));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 16px 0 24px 20px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -26px;
+      top: 18px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--dark);
+    }
+
+    .timeline-month { font-size: 0.75rem; color: var(--primary-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .timeline-title { font-weight: 600; font-size: 1rem; margin: 4px 0; }
+    .timeline-desc { font-size: 0.85rem; color: var(--text-muted); }
+    .timeline-mrr { display: inline-block; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-top: 4px; }
+
+    /* BADGE */
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-green { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .badge-purple { background: rgba(99,102,241,0.15); color: #818cf8; border: 1px solid rgba(99,102,241,0.3); }
+    .badge-yellow { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+
+    /* CALLOUT */
+    .callout {
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .callout.info { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); }
+    .callout.success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); }
+    .callout.warning { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); }
+    .callout-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .callout-text { font-size: 0.9rem; }
+    .callout-text strong { display: block; margin-bottom: 4px; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>💡 Comprendre le SaaS</h1>
+  <p>Guide visuel complet — de la théorie aux chiffres concrets pour ton projet Plume</p>
+</div>
+
+<div class="container">
+
+  <!-- SECTION 1: DÉFINITION -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📖</span> C'est quoi un SaaS ?</div>
+    <div class="section-subtitle">Software as a Service — un logiciel hébergé dans le cloud, accessible par abonnement mensuel.</div>
+
+    <div class="comparison">
+      <div class="comp-header" style="background:#0f172a">Critère</div>
+      <div class="comp-header" style="color:#f87171">🏠 Logiciel traditionnel</div>
+      <div class="comp-header" style="color:#34d399">☁️ SaaS (ton modèle)</div>
+
+      <div class="comp-cell neutral">Comment l'acheter</div>
+      <div class="comp-cell bad">Licence unique 200–2000€</div>
+      <div class="comp-cell good">Abonnement 19–99€/mois</div>
+
+      <div class="comp-cell neutral">Installation</div>
+      <div class="comp-cell bad">À installer sur chaque PC</div>
+      <div class="comp-cell good">Navigateur web, rien à installer</div>
+
+      <div class="comp-cell neutral">Mises à jour</div>
+      <div class="comp-cell bad">Acheter la nouvelle version</div>
+      <div class="comp-cell good">Automatiques et gratuites</div>
+
+      <div class="comp-cell neutral">Revenu pour toi</div>
+      <div class="comp-cell bad">Une fois, puis silence</div>
+      <div class="comp-cell good">Récurrent, chaque mois</div>
+
+      <div class="comp-cell neutral">Accès</div>
+      <div class="comp-cell bad">Un seul ordinateur</div>
+      <div class="comp-cell good">Partout, mobile inclus</div>
+
+      <div class="comp-cell neutral">Coût de création</div>
+      <div class="comp-cell neutral">Élevé</div>
+      <div class="comp-cell good">Peut être 0€ avec free tiers</div>
+    </div>
+
+    <div class="callout success" style="margin-top:20px">
+      <span class="callout-icon">💡</span>
+      <div class="callout-text">
+        <strong>La magie du SaaS</strong>
+        Un client qui paie 19€ en janvier te paie encore en mars, juillet, et décembre — sans que tu aies rien à faire de plus. C'est le revenu récurrent (MRR).
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ARCHITECTURE TECHNIQUE -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🏗️</span> Architecture de Plume</div>
+    <div class="section-subtitle">Comment les différentes briques technologiques s'assemblent.</div>
+
+    <div class="arch">
+      <div class="arch-layer layer-user">
+        <div class="layer-icon">👤</div>
+        <div class="layer-info">
+          <h4>Utilisateur</h4>
+          <p>Ouvre son navigateur, va sur plume.vercel.app</p>
+        </div>
+        <div class="layer-badge">Internet</div>
+      </div>
+
+      <div style="text-align:center; color:var(--text-muted); font-size:0.8rem; margin:4px 0">⬇️ Requête HTTPS</div>
+
+      <div class="arch-layer layer-frontend">
+        <div class="layer-icon">🖥️</div>
+        <div class="layer-info">
+          <h4>Frontend — Next.js + React</h4>
+          <p>Pages web, interface utilisateur, formulaires</p>
+        </div>
+        <div class="layer-badge">Vercel (gratuit)</div>
+      </div>
+
+      <div style="text-align:center; color:var(--text-muted); font-size:0.8rem; margin:4px 0">⬇️ API Routes</div>
+
+      <div class="arch-layer layer-api">
+        <div class="layer-icon">⚙️</div>
+        <div class="layer-info">
+          <h4>Backend — API Routes Next.js</h4>
+          <p>Logique métier : vérification quota, gestion abonnements, historique</p>
+        </div>
+        <div class="layer-badge">Vercel Edge (gratuit)</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:8px; margin:8px 0;">
+        <div style="text-align:center; color:var(--text-muted); font-size:0.8rem">⬇️</div>
+        <div style="text-align:center; color:var(--text-muted); font-size:0.8rem">⬇️</div>
+        <div style="text-align:center; color:var(--text-muted); font-size:0.8rem">⬇️</div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div class="arch-layer layer-db" style="flex-direction:column; gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="layer-icon">🗄️</div>
+            <div class="layer-info">
+              <h4>Base de données</h4>
+              <p>Utilisateurs, abonnements, historique des textes</p>
+            </div>
+          </div>
+          <div class="layer-badge" style="margin-left:0; align-self:flex-start">Supabase (gratuit)</div>
+        </div>
+
+        <div class="arch-layer layer-ai" style="flex-direction:column; gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="layer-icon">🤖</div>
+            <div class="layer-info">
+              <h4>IA — Mistral</h4>
+              <p>Génère les textes en français</p>
+            </div>
+          </div>
+          <div class="layer-badge" style="margin-left:0; align-self:flex-start">Mistral (gratuit)</div>
+        </div>
+
+        <div class="arch-layer layer-payments" style="flex-direction:column; gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="layer-icon">💳</div>
+            <div class="layer-info">
+              <h4>Paiements</h4>
+              <p>Abonnements, factures, portail client</p>
+            </div>
+          </div>
+          <div class="layer-badge" style="margin-left:0; align-self:flex-start">Stripe (gratuit)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: FLOW UTILISATEUR -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔄</span> Le parcours utilisateur</div>
+    <div class="section-subtitle">Ce que vit un client de l'inscription jusqu'à la génération de texte.</div>
+
+    <div style="overflow-x:auto">
+      <div class="flow">
+        <div class="flow-step" style="border-color:#6366f1">
+          <div class="step-icon">👀</div>
+          <div class="step-title">Découverte</div>
+          <div class="step-sub">LinkedIn, Google, bouche-à-oreille</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#818cf8">
+          <div class="step-icon">🏠</div>
+          <div class="step-title">Landing page</div>
+          <div class="step-sub">plume.vercel.app</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#a78bfa">
+          <div class="step-icon">📝</div>
+          <div class="step-title">Inscription</div>
+          <div class="step-sub">Email + mot de passe</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#34d399">
+          <div class="step-icon">🎯</div>
+          <div class="step-title">Dashboard</div>
+          <div class="step-sub">5 générations gratuites</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#fbbf24">
+          <div class="step-icon">✨</div>
+          <div class="step-title">Génère un texte</div>
+          <div class="step-sub">Choisit un template</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#f87171">
+          <div class="step-icon">🔒</div>
+          <div class="step-title">Quota atteint</div>
+          <div class="step-sub">Propose l'upgrade</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#38bdf8">
+          <div class="step-icon">💳</div>
+          <div class="step-title">Paiement Stripe</div>
+          <div class="step-sub">19€/mois</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="border-color:#34d399; background:rgba(16,185,129,0.1)">
+          <div class="step-icon">🚀</div>
+          <div class="step-title">Client payant</div>
+          <div class="step-sub">Illimité ou 100 gen/mois</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: MÉTRIQUES SaaS -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📊</span> Les métriques qui comptent</div>
+    <div class="section-subtitle">Les 5 chiffres que tu regardes chaque mois pour piloter ton SaaS.</div>
+
+    <div style="display:grid; grid-template-columns: repeat(5,1fr); gap:12px; margin-bottom:24px;">
+
+      <div class="metric">
+        <span class="metric-value">MRR</span>
+        <div class="metric-label">Monthly Recurring Revenue</div>
+        <div class="metric-desc">Ton revenu mensuel récurrent. Ex: 20 clients × 19€ = <strong style="color:#34d399">380€ MRR</strong></div>
+      </div>
+
+      <div class="metric">
+        <span class="metric-value">ARR</span>
+        <div class="metric-label">Annual Recurring Revenue</div>
+        <div class="metric-desc">MRR × 12. Ton "salaire annuel" du SaaS. Ex: 380€ × 12 = <strong style="color:#818cf8">4 560€ ARR</strong></div>
+      </div>
+
+      <div class="metric">
+        <span class="metric-value">Churn</span>
+        <div class="metric-label">Taux de désabonnement</div>
+        <div class="metric-desc">% clients qui annulent par mois. Objectif : <strong style="color:#fbbf24">{'<'}5%</strong>. Plus c'est bas, mieux c'est.</div>
+      </div>
+
+      <div class="metric">
+        <span class="metric-value">LTV</span>
+        <div class="metric-label">Lifetime Value</div>
+        <div class="metric-desc">Valeur totale d'un client. LTV = 19€ ÷ 5% churn = <strong style="color:#34d399">380€ LTV</strong></div>
+      </div>
+
+      <div class="metric">
+        <span class="metric-value">CAC</span>
+        <div class="metric-label">Customer Acquisition Cost</div>
+        <div class="metric-desc">Coût pour acquérir 1 client. En organic: <strong style="color:#34d399">0€ CAC</strong>. C'est l'idéal.</div>
+      </div>
+
+    </div>
+
+    <div class="callout info">
+      <span class="callout-icon">📐</span>
+      <div class="callout-text">
+        <strong>La règle d'or : LTV {'>'} 3× CAC</strong>
+        Si tu dépenses 0€ pour acquérir un client (organic LinkedIn), et qu'il te rapporte 380€ en moyenne → ratio infini. C'est le meilleur scénario bootstrap.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: FLUX D'ARGENT -->
+  <div class="section">
+    <div class="section-title"><span class="icon">💰</span> Comment circule l'argent ?</div>
+    <div class="section-subtitle">Pour chaque euro encaissé, où il va exactement.</div>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+
+      <div>
+        <h3 style="margin-bottom:16px; font-size:1rem; color:var(--text-muted)">📥 Pour 1 client Starter (19€/mois)</h3>
+        <div class="money-flow">
+          <div class="money-row">
+            <div class="money-label">Client paie</div>
+            <div class="money-value blue">19,00 €</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">Commission Stripe (~2,9% + 30¢)</div>
+            <div class="money-value red">- 0,85 €</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">Coût API Mistral (free tier)</div>
+            <div class="money-value green">- 0,00 €</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">Coût Supabase (free tier)</div>
+            <div class="money-value green">- 0,00 €</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">Coût Vercel (free tier)</div>
+            <div class="money-value green">- 0,00 €</div>
+          </div>
+          <div class="money-row" style="border-top: 2px solid var(--primary)">
+            <div class="money-label" style="font-weight:700; color:white">Tu touches</div>
+            <div class="money-value green" style="font-size:1.5rem">18,15 €</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:16px; font-size:1rem; color:var(--text-muted)">🎯 Simulation à différents stades</h3>
+        <div class="money-flow">
+          <div class="money-row">
+            <div class="money-label">10 clients Starter (19€)</div>
+            <div class="money-value yellow">≈ 181 € /mois</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">30 Starter + 5 Pro (49€)</div>
+            <div class="money-value yellow">≈ 789 € /mois</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">50 Starter + 15 Pro</div>
+            <div class="money-value green">≈ 1 637 € /mois</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label">100 Starter + 30 Pro</div>
+            <div class="money-value green">≈ 3 274 € /mois</div>
+          </div>
+          <div class="money-row">
+            <div class="money-label" style="font-weight:700; color:white">Objectif 12 mois</div>
+            <div class="money-value green" style="font-size:1.5rem">1 000 € /mois</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 6: LES PLANS -->
+  <div class="section">
+    <div class="section-title"><span class="icon">💎</span> Les plans tarifaires de Plume</div>
+    <div class="section-subtitle">3 plans pour maximiser les conversions à chaque segment.</div>
+
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-plan">Gratuit</div>
+        <div class="pricing-price">0 €<span>/mois</span></div>
+        <div style="margin: 16px 0; border-top: 1px solid var(--border); padding-top: 16px;">
+          <div class="pricing-feature yes">5 générations par mois</div>
+          <div class="pricing-feature yes">3 templates</div>
+          <div class="pricing-feature yes">Historique 7 jours</div>
+          <div class="pricing-feature" style="color:#475569">Pas d'export</div>
+          <div class="pricing-feature" style="color:#475569">Pas de support</div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-muted)">Pour tester le produit</div>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="pricing-badge">⭐ Le plus populaire</div>
+        <div class="pricing-plan">Starter</div>
+        <div class="pricing-price">19 €<span>/mois</span></div>
+        <div style="margin: 16px 0; border-top: 1px solid rgba(99,102,241,0.3); padding-top: 16px;">
+          <div class="pricing-feature yes">100 générations par mois</div>
+          <div class="pricing-feature yes">Tous les templates</div>
+          <div class="pricing-feature yes">Historique illimité</div>
+          <div class="pricing-feature yes">Export TXT / Word</div>
+          <div class="pricing-feature yes">Support email</div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-muted)">Freelances, auto-entrepreneurs</div>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-plan">Pro</div>
+        <div class="pricing-price">49 €<span>/mois</span></div>
+        <div style="margin: 16px 0; border-top: 1px solid var(--border); padding-top: 16px;">
+          <div class="pricing-feature yes">Générations illimitées</div>
+          <div class="pricing-feature yes">Tous les templates</div>
+          <div class="pricing-feature yes">Historique illimité</div>
+          <div class="pricing-feature yes">Export tous formats</div>
+          <div class="pricing-feature yes">Support prioritaire</div>
+        </div>
+        <div style="font-size:0.8rem; color:var(--text-muted)">Agences, marketeurs actifs</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: ENTONNOIR DE CONVERSION -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🔻</span> L'entonnoir de conversion</div>
+    <div class="section-subtitle">Sur 1 000 personnes qui entendent parler de Plume, combien deviennent payantes ?</div>
+
+    <div class="funnel">
+      <div class="funnel-step" style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.4); width:100%;">
+        <div class="funnel-step-text"><div class="funnel-step-title">🔍 Entendent parler de Plume</div><div class="funnel-step-pct">Trafic total (LinkedIn, SEO, bouche-à-oreille)</div></div>
+        <div class="funnel-step-num" style="color:#818cf8">1 000</div>
+      </div>
+      <div style="font-size:1.2rem; color:var(--text-muted)">↓ 30% cliquent</div>
+      <div class="funnel-step" style="background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.3); width:90%;">
+        <div class="funnel-step-text"><div class="funnel-step-title">🏠 Visitent la landing page</div><div class="funnel-step-pct">Voient la proposition de valeur</div></div>
+        <div class="funnel-step-num" style="color:#818cf8">300</div>
+      </div>
+      <div style="font-size:1.2rem; color:var(--text-muted)">↓ 20% s'inscrivent</div>
+      <div class="funnel-step" style="background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.3); width:75%;">
+        <div class="funnel-step-text"><div class="funnel-step-title">📝 Créent un compte (gratuit)</div><div class="funnel-step-pct">Testent les 5 générations offertes</div></div>
+        <div class="funnel-step-num" style="color:#a78bfa">60</div>
+      </div>
+      <div style="font-size:1.2rem; color:var(--text-muted)">↓ 30% utilisent réellement</div>
+      <div class="funnel-step" style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); width:55%;">
+        <div class="funnel-step-text"><div class="funnel-step-title">✨ Actifs — génèrent du contenu</div><div class="funnel-step-pct">Atteignent le quota gratuit</div></div>
+        <div class="funnel-step-num" style="color:#fbbf24">18</div>
+      </div>
+      <div style="font-size:1.2rem; color:var(--text-muted)">↓ 20% upgradent</div>
+      <div class="funnel-step" style="background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.4); width:35%;">
+        <div class="funnel-step-text"><div class="funnel-step-title">💳 Deviennent clients payants</div><div class="funnel-step-pct">19€ ou 49€/mois récurrents</div></div>
+        <div class="funnel-step-num" style="color:#34d399">3–4 clients</div>
+      </div>
+    </div>
+
+    <div class="callout warning" style="margin-top:24px">
+      <span class="callout-icon">📈</span>
+      <div class="callout-text">
+        <strong>En pratique</strong>
+        Si tu postes chaque semaine sur LinkedIn FR (1 post = ~500-2000 vues), en 1 mois tu peux atteindre 200 inscrits → 40 actifs → 8 clients payants → <strong>152€ MRR</strong> dès le 1er mois.
+        Après 6 mois d'effort constant : 1 000€ MRR est réaliste.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8: CROISSANCE MRR -->
+  <div class="section">
+    <div class="section-title"><span class="icon">📈</span> Projection de croissance sur 12 mois</div>
+    <div class="section-subtitle">Scénario conservateur avec 2h/semaine de marketing (LinkedIn + SEO).</div>
+
+    <div class="card" style="padding:32px;">
+      <div style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-size:0.8rem; color:var(--text-muted)">MRR €</div>
+        <div style="font-size:0.8rem; color:var(--text-muted)">1 200 €</div>
+      </div>
+      <div class="growth-bars">
+        <div class="bar-wrap"><div class="bar" style="height:3%"></div><div class="bar-val">0€</div><div class="bar-label">M1</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:6%"></div><div class="bar-val">70€</div><div class="bar-label">M2</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:13%"></div><div class="bar-val">150€</div><div class="bar-label">M3</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:22%"></div><div class="bar-val">260€</div><div class="bar-label">M4</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:33%"></div><div class="bar-val">390€</div><div class="bar-label">M5</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:43%"></div><div class="bar-val">510€</div><div class="bar-label">M6</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:55%"></div><div class="bar-val">660€</div><div class="bar-label">M7</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:65%"></div><div class="bar-val">780€</div><div class="bar-label">M8</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:75%"></div><div class="bar-val">900€</div><div class="bar-label">M9</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:84%"></div><div class="bar-val">1 010€</div><div class="bar-label">M10</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:92%"></div><div class="bar-val">1 100€</div><div class="bar-label">M11</div></div>
+        <div class="bar-wrap"><div class="bar" style="height:100%; background:linear-gradient(180deg, #34d399, #059669)"></div><div class="bar-val" style="color:#34d399">1 200€</div><div class="bar-label">M12</div></div>
+      </div>
+      <div style="margin-top:16px; font-size:0.85rem; color:var(--text-muted); text-align:center">
+        Hypothèse : +3 à 5 nouveaux clients payants par mois, churn {'<'}5%, mix Starter/Pro
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: TIMELINE -->
+  <div class="section">
+    <div class="section-title"><span class="icon">🗓️</span> Ta roadmap semaine par semaine</div>
+    <div class="section-subtitle">Ce que tu fais concrètement pour passer de 0 à 1 000€ MRR.</div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#818cf8"></div>
+        <div class="timeline-month">Semaine 1-2</div>
+        <div class="timeline-title">🔧 Setup technique</div>
+        <div class="timeline-desc">Créer comptes Supabase, Mistral, Stripe. Suivre SETUP_GRATUIT.md. Déployer sur Vercel. Tester avec 5 amis.</div>
+        <div class="timeline-mrr">0 € MRR</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#a78bfa"></div>
+        <div class="timeline-month">Semaine 3-4</div>
+        <div class="timeline-title">🚀 Premier lancement</div>
+        <div class="timeline-desc">Post LinkedIn de lancement avec démo. Submit ProductHunt FR. Poster dans 3 groupes Facebook FR (freelances, copywriters, agences). DM 20 créateurs LinkedIn.</div>
+        <div class="timeline-mrr">50–150 € MRR</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#34d399"></div>
+        <div class="timeline-month">Mois 2</div>
+        <div class="timeline-title">📝 Contenu + SEO</div>
+        <div class="timeline-desc">5 articles de blog SEO ("générateur post LinkedIn gratuit", "IA rédaction français"...). 2 posts LinkedIn/semaine montrant des exemples de textes générés. Répondre à tous les retours utilisateurs.</div>
+        <div class="timeline-mrr">200–400 € MRR</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#fbbf24"></div>
+        <div class="timeline-month">Mois 3-4</div>
+        <div class="timeline-title">🤝 Partenariats</div>
+        <div class="timeline-desc">Contacter 10 agences digitales FR pour accès gratuit 1 mois. Programme d'affiliation 20%. Partenariat avec formations en ligne (copywriting, marketing). Témoignages clients.</div>
+        <div class="timeline-mrr">500–800 € MRR</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:#34d399; box-shadow: 0 0 12px #34d399"></div>
+        <div class="timeline-month">Mois 6-12</div>
+        <div class="timeline-title">📈 Optimisation & scale</div>
+        <div class="timeline-desc">A/B test des prix. Nouveaux templates (basés sur feedbacks). Email marketing automatisé. Premières pubs LinkedIn (~50€/mois si ROI positif). Newsletter mensuelle.</div>
+        <div class="timeline-mrr" style="background:rgba(16,185,129,0.2); color:#34d399; border-color:rgba(16,185,129,0.5); font-size:1rem">🎯 1 000–1 200 € MRR</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <hr>
+  <div style="text-align:center; padding: 24px 0; color:var(--text-muted); font-size:0.85rem;">
+    <strong style="color:white">Plume — Ton SaaS de copywriting IA 🇫🇷</strong><br>
+    Propulsé par Mistral AI · Supabase · Stripe · Vercel<br>
+    Coût de lancement : <strong style="color:#34d399">0 €</strong> · Potentiel : <strong style="color:#818cf8">1 000–3 000 €/mois</strong>
+  </div>
+
+</div>
+</body>
+</html>
